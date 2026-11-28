@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="548" viewBox="0 0 880 548" role="img" aria-labelledby="title desc">
+<title id="title">Byte-pair encoding of band</title>
+<desc id="desc">Training on banana banana banana saves two rules. The prompt band begins as 98, 97, 110, 100. The first rule creates 256 from 97 and 110. The second creates 257 from 98 and 256. The model receives 257 and 100.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52627b"/></marker></defs>
+<rect width="880" height="548" rx="18" fill="#f6f8fc"/>
+<style>
+text{font-family:system-ui,sans-serif;fill:#17243a}
+.label{font-size:15px;font-weight:650}
+.detail{font-size:13px;fill:#40516b}
+.token{font-family:monospace;font-size:17px;font-weight:700;text-anchor:middle}
+.id{font-family:monospace;font-size:14px;text-anchor:middle}
+.arrow{stroke:#52627b;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style>
+<text x="34" y="39" class="label">Training</text>
+<text x="34" y="64" class="detail">Count pairs in banana banana banana</text>
+<path class="arrow" d="M327 52L378 52"/>
+<text x="393" y="39" class="label">Two ordered rules</text>
+<text x="393" y="65" class="detail">1. (97, 110) → 256</text>
+<text x="616" y="65" class="detail">2. (98, 256) → 257</text>
+<path d="M34 91H846" stroke="#b9c5d6"/>
+<text x="34" y="123" class="label">Encode the prompt band</text>
+<text x="34" y="173" class="label">Start with UTF-8 bytes</text>
+<rect x="385" y="145" width="58" height="54" rx="9" fill="#ffffff" stroke="#8d9bb0"/>
+<text x="414" y="167" class="token">b</text>
+<text x="414" y="186" class="id">98</text>
+<rect x="458" y="145" width="58" height="54" rx="9" fill="#cce4ff" stroke="#8d9bb0"/>
+<text x="487" y="167" class="token">a</text>
+<text x="487" y="186" class="id">97</text>
+<rect x="531" y="145" width="58" height="54" rx="9" fill="#cce4ff" stroke="#8d9bb0"/>
+<text x="560" y="167" class="token">n</text>
+<text x="560" y="186" class="id">110</text>
+<rect x="604" y="145" width="58" height="54" rx="9" fill="#ffffff" stroke="#8d9bb0"/>
+<text x="633" y="167" class="token">d</text>
+<text x="633" y="186" class="id">100</text>
+<text x="34" y="267" class="label">Rule 1 · Merge a + n</text>
+<text x="34" y="288" class="detail">Pass the updated IDs to rule 2.</text>
+<path class="arrow" d="M487 201L508 238"/>
+<path class="arrow" d="M560 201L530 238"/>
+<rect x="385" y="241" width="58" height="54" rx="9" fill="#ffffff" stroke="#8d9bb0"/>
+<text x="414" y="263" class="token">b</text>
+<text x="414" y="282" class="id">98</text>
+<rect x="491" y="241" width="58" height="54" rx="9" fill="#cce4ff" stroke="#8d9bb0"/>
+<text x="520" y="263" class="token">an</text>
+<text x="520" y="282" class="id">256</text>
+<rect x="604" y="241" width="58" height="54" rx="9" fill="#ffffff" stroke="#8d9bb0"/>
+<text x="633" y="263" class="token">d</text>
+<text x="633" y="282" class="id">100</text>
+<text x="34" y="363" class="label">Rule 2 · Merge b + an</text>
+<text x="34" y="384" class="detail">The match uses ID 256 from rule 1.</text>
+<path class="arrow" d="M414 297L445 334"/>
+<path class="arrow" d="M520 297L467 334"/>
+<rect x="427" y="337" width="58" height="54" rx="9" fill="#cbefdc" stroke="#8d9bb0"/>
+<text x="456" y="359" class="token">ban</text>
+<text x="456" y="378" class="id">257</text>
+<rect x="604" y="337" width="58" height="54" rx="9" fill="#ffffff" stroke="#8d9bb0"/>
+<text x="633" y="359" class="token">d</text>
+<text x="633" y="378" class="id">100</text>
+<path d="M34 416H846" stroke="#b9c5d6"/>
+<text x="34" y="453" class="label">Send IDs to the model</text>
+<text x="393" y="453" class="token">[257, 100]</text>
+<text x="34" y="500" class="label">Decode for the round-trip check</text>
+<text x="393" y="500" class="detail">257 → b'ban'   +   100 → b'd'   →   band</text>
+</svg>
