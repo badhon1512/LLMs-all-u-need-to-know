@@ -1,4 +1,6 @@
-# Build LLMs from scratch and learn AI engineering
+# From Tokens to Agents
+
+Everything you need to know to build LLMs from scratch and turn them into real AI applications.
 
 The first milestone is a small GPT-style model we can train, evaluate, save, and use to generate text. We implement the tokenizer, models, and training logic ourselves. Each notebook starts with an example small enough to work through by hand, then runs an experiment that shows what changes.
 
