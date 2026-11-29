@@ -16,10 +16,15 @@ The first milestone is a small GPT-style model we can train, evaluate, save, and
 | 4 | Fixed-window neural language model | Give the model embeddings for several previous tokens. Compare one-token and longer contexts on the same examples. Work through backpropagation and train on batches. | Planned |
 | 5 | Decoder-only Transformer | Build causal self-attention, then add positions, multiple heads, residual connections, and normalization. Inspect the attention mask and check that changing future tokens leaves earlier predictions unchanged. | Planned |
 | 6 | Train a small GPT end to end | Keep one tokenizer fixed. Prepare train and validation data, batch token sequences, train, save a checkpoint, reload, and generate text. Compare held-out loss against the fixed-window model. | Planned |
-| 7 | Turn the base model into an assistant | Fine-tune on prompt and response pairs. Evaluate base and fine-tuned outputs on the same held-out instructions, then explore preference tuning. | Planned |
-| 8 | Build an inference engine | Compare decoding settings, implement KV caching, verify cached and uncached generation, and measure the memory and quality trade-offs of quantization. | Planned |
+| 7 | Encoder-only and encoder-decoder Transformers | Build a bidirectional encoder with masked-token prediction and an encoder-decoder with cross-attention. Compare both with the GPT decoder on a small sequence-copying task and trace which input positions each can attend to. | Planned |
+| 8 | Mixture of Experts (MoE) | Replace a dense feed-forward layer in GPT with several experts and a learned router. Start with top-1 routing, then try top-2. Track which expert gets each token, test a load-balancing loss, and compare total parameters, active parameters, and validation loss with the dense model. | Planned |
+| 9 | Recurrent and state-space models | Build a small recurrent language model and a simple state-space layer. Compare both with GPT on the same tokenized text, then test how sequence length affects memory use and the ability to recall an earlier token. | Planned |
+| 10 | Turn the base model into an assistant | Fine-tune on prompt and response pairs. Evaluate base and fine-tuned outputs on the same held-out instructions, then explore preference tuning. | Planned |
+| 11 | Build an inference engine | Compare decoding settings, implement KV caching, verify cached and uncached generation, and measure the memory and quality trade-offs of quantization. | Planned |
 
 Embeddings come in **Step 3**, right after the count-based bigram. By then we have seen what an ID can do as a key into a table of counts. The neural model uses the ID to select a vector that changes during training. Step 4 gives those vectors a second job by combining information from several positions.
+
+The dense GPT from Step 6 is the baseline for the architecture experiments. Steps 7 through 9 change different parts of the model. Step 7 changes what each position can see. Step 8 changes which feed-forward network processes each token. Step 9 changes how the model carries information across positions.
 
 ### Part 2. AI engineering
 
